@@ -1,0 +1,40 @@
+# IDE 和编辑器
+.idea/
+.vscode/
+*.sublime-*
+*.swp
+*.swo
+*~
+
+# 临时文件
+*.tmp
+*.temp
+*.bak
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# WordPress 相关
+wp-config.php
+wp-config-sample.php
+.htaccess
+.htpasswd
+
+# 测试和调试
+*.test.php
+*.debug.log
+phpunit.xml
+phpcs.xml
+
+# 构建输出
+dist/
+build/
+node_modules/
+vendor/
+
+# 其他
+*.zip
+*.tar.gz

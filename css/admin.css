@@ -1,0 +1,758 @@
+/**
+ * Friend Link Application - Admin Styles
+ * 友链申请后台样式 - 正式版 1.0.0
+ */
+
+/* ==========================================================================
+   基础布局
+   ========================================================================== */
+
+.fla-admin-wrap {
+    margin: 20px 0;
+}
+
+/* ==========================================================================
+   统计卡片
+   ========================================================================== */
+
+.fla-stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.fla-stat-card {
+    flex: 1;
+    min-width: 100px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.fla-stat-card.fla-stat-pending {
+    border-left: 4px solid #f39c12;
+}
+
+.fla-stat-card.fla-stat-approved {
+    border-left: 4px solid #27ae60;
+}
+
+.fla-stat-card.fla-stat-rejected {
+    border-left: 4px solid #e74c3c;
+}
+
+.fla-stat-card.fla-stat-total {
+    border-left: 4px solid #3498db;
+}
+
+.fla-stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+}
+
+.fla-stat-label {
+    font-size: 13px;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* ==========================================================================
+   筛选栏
+   ========================================================================== */
+
+.fla-filters {
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.fla-filters a {
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #555;
+    background: #f5f5f5;
+    font-size: 13px;
+}
+
+.fla-filters a:hover {
+    background: #e9e9e9;
+}
+
+.fla-filters a.current {
+    background: #3498db;
+    color: #fff;
+}
+
+.fla-filters .fla-search-form {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+}
+
+.fla-filters .fla-search-form input[type="text"] {
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    max-width: 200px;
+}
+
+.fla-filters .fla-search-form button {
+    padding: 5px 12px;
+    background: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   数据表格容器 - 支持横向滚动
+   ========================================================================== */
+
+.fla-table-wrap {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+/* 横向滚动容器 */
+.fla-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.fla-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.fla-table th,
+.fla-table td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.fla-table th {
+    background: #f9f9f9;
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.fla-table td {
+    font-size: 13px;
+}
+
+.fla-table tr:hover {
+    background: #f9f9f9;
+}
+
+/* ==========================================================================
+   网站信息显示
+   ========================================================================== */
+
+.fla-site-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 150px;
+}
+
+.fla-site-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    object-fit: cover;
+    background: #f0f0f0;
+    flex-shrink: 0;
+}
+
+.fla-site-logo.fla-no-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0e0e0;
+    color: #999;
+    font-size: 12px;
+}
+
+.fla-site-info strong {
+    display: block;
+    margin-bottom: 2px;
+    white-space: nowrap;
+}
+
+.fla-site-info a {
+    font-size: 12px;
+    color: #666;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   状态标签 - 垂直居中
+   ========================================================================== */
+
+.fla-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    height: 22px;
+    min-width: 50px;
+}
+
+.fla-status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.fla-status-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.fla-status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* ==========================================================================
+操作按钮
+========================================================================== */
+
+.fla-actions {
+display: flex;
+gap: 6px;
+flex-wrap: nowrap;
+align-items: center;
+justify-content: flex-start;
+overflow-x: auto;
+}
+
+.fla-actions form {
+display: inline;
+}
+
+.fla-actions button,
+.fla-actions input[type="submit"] {
+padding: 6px 12px;
+border-radius: 4px;
+font-size: 12px;
+cursor: pointer;
+text-decoration: none;
+border: none;
+line-height: 1.4;
+white-space: nowrap;
+flex-shrink: 0;
+transition: all 0.2s ease;
+}
+
+/* 详情按钮 - 蓝色 */
+.fla-btn-view {
+background: #3498db !important;
+color: #fff !important;
+border: 1px solid #3498db;
+}
+
+.fla-btn-view:hover {
+background: #2980b9 !important;
+border-color: #2980b9;
+box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+}
+
+/* 编辑按钮 - 橙色 */
+.fla-btn-edit {
+background: #f39c12 !important;
+color: #fff !important;
+border: 1px solid #f39c12;
+}
+
+.fla-btn-edit:hover {
+background: #e67e22 !important;
+border-color: #e67e22;
+box-shadow: 0 2px 5px rgba(243, 156, 18, 0.3);
+}
+
+/* 批准按钮 - 绿色 */
+.fla-btn-approve,
+.fla-actions .button-primary {
+background: #27ae60 !important;
+color: #fff !important;
+border: 1px solid #27ae60;
+}
+
+.fla-btn-approve:hover,
+.fla-actions .button-primary:hover {
+background: #219a52 !important;
+border-color: #219a52;
+box-shadow: 0 2px 5px rgba(39, 174, 96, 0.3);
+}
+
+/* 拒绝按钮 - 红色 */
+.fla-btn-reject {
+background: #e74c3c !important;
+color: #fff !important;
+border: 1px solid #e74c3c;
+}
+
+.fla-btn-reject:hover {
+background: #c0392b !important;
+border-color: #c0392b;
+box-shadow: 0 2px 5px rgba(231, 76, 60, 0.3);
+}
+
+/* 删除按钮 - 灰色 */
+.fla-btn-delete {
+background: #95a5a6 !important;
+color: #fff !important;
+border: 1px solid #95a5a6;
+}
+
+.fla-btn-delete:hover {
+background: #7f8c8d !important;
+border-color: #7f8c8d;
+box-shadow: 0 2px 5px rgba(149, 165, 166, 0.3);
+}
+
+/* ==========================================================================
+   友链状态检测
+   ========================================================================== */
+
+.fla-check-status {
+    white-space: nowrap;
+}
+
+.fla-check-status .fla-btn-check {
+    margin-right: 8px;
+    padding: 4px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+.fla-check-status .fla-check-text {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.fla-check-status .fla-check-text .fla-response-time {
+    font-size: 11px;
+    color: #888;
+    display: block;
+    margin-top: 1px;
+}
+
+.fla-check-status .fla-check-text .fla-status-ok,
+.fla-check-status .fla-check-text .fla-status-error {
+    display: inline-block;
+}
+
+.fla-btn-check:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 回链状态 */
+.fla-backlink-status {
+    white-space: nowrap;
+}
+
+.fla-backlink-result {
+    font-size: 12px;
+}
+
+/* 状态颜色 - 正常/已添加（绿色） */
+.fla-status-ok,
+.fla-backlink-yes {
+    color: #27ae60;
+    font-weight: 500;
+}
+
+/* 状态颜色 - 异常/未添加（红色） */
+.fla-status-error,
+.fla-backlink-no {
+    color: #e74c3c;
+    font-weight: 500;
+}
+
+/* 响应时间颜色 - 提高优先级确保显示 */
+.fla-check-status .fla-response-time.time-fast {
+    color: #27ae60 !important;
+}
+
+.fla-check-status .fla-response-time.time-normal {
+    color: #f39c12 !important;
+}
+
+.fla-check-status .fla-response-time.time-slow {
+    color: #e74c3c !important;
+}
+
+/* ==========================================================================
+   分页
+   ========================================================================== */
+
+.fla-pagination {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9f9f9;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fla-pagination-info {
+    font-size: 13px;
+    color: #666;
+}
+
+.fla-pagination-links {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.fla-pagination a,
+.fla-pagination .current {
+    padding: 4px 10px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #555;
+    font-size: 13px;
+}
+
+.fla-pagination a:hover {
+    background: #f0f0f0;
+}
+
+.fla-pagination .current {
+    background: #3498db;
+    color: #fff;
+    border-color: #3498db;
+}
+
+/* ==========================================================================
+   详情模态框
+   ========================================================================== */
+
+.fla-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100000;
+    padding: 20px;
+}
+
+.fla-modal {
+    background: #fff;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.fla-modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fla-modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.fla-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+}
+
+.fla-modal-body {
+    padding: 20px;
+}
+
+.fla-detail-row {
+    margin-bottom: 15px;
+}
+
+.fla-detail-label {
+    font-weight: 600;
+    color: #555;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.fla-detail-value {
+    color: #333;
+}
+
+.fla-detail-value a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.fla-detail-value a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   空状态
+   ========================================================================== */
+
+.fla-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.fla-empty-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   提示消息
+   ========================================================================== */
+
+.fla-notice {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #27ae60;
+}
+
+.fla-notice.fla-notice-error {
+    background: #f8d7da;
+    color: #721c24;
+    border-left-color: #e74c3c;
+}
+
+/* ==========================================================================
+   拒绝表单
+   ========================================================================== */
+
+.fla-reject-form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.fla-reject-form textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.fla-reject-form button {
+    padding: 10px 20px;
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   编辑表单
+   ========================================================================== */
+
+.fla-edit-form .fla-form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.fla-edit-form .fla-form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.fla-edit-form .fla-form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+    font-size: 13px;
+}
+
+.fla-edit-form .fla-form-group input,
+.fla-edit-form .fla-form-group textarea {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.fla-edit-form .fla-form-group input:focus,
+.fla-edit-form .fla-form-group textarea:focus {
+    outline: none;
+    border-color: #0073aa;
+}
+
+/* ==========================================================================
+   响应式设计 - 平板和手机
+   ========================================================================== */
+
+@media screen and (max-width: 1200px) {
+    .fla-table {
+        min-width: 800px;
+    }
+}
+
+/* 平板和手机端显示优化 */
+@media screen and (max-width: 782px) {
+.fla-stats {
+flex-direction: column;
+gap: 10px;
+}
+
+.fla-stat-card {
+min-width: 100%;
+padding: 12px;
+}
+
+.fla-stat-number {
+font-size: 24px;
+}
+
+.fla-filters {
+flex-direction: column;
+align-items: stretch;
+gap: 10px;
+}
+
+.fla-filters a {
+text-align: center;
+}
+
+.fla-filters .fla-search-form {
+margin-left: 0;
+width: 100%;
+}
+
+.fla-filters .fla-search-form input[type="text"] {
+max-width: none;
+flex: 1;
+}
+
+.fla-table {
+min-width: 700px;
+}
+
+.fla-table th,
+.fla-table td {
+padding: 8px 6px;
+font-size: 11px;
+white-space: nowrap;
+}
+
+/* 移动端按钮样式 */
+.fla-actions {
+gap: 4px;
+}
+
+.fla-actions button,
+.fla-actions input[type="submit"] {
+padding: 4px 8px;
+font-size: 11px;
+}
+
+.fla-pagination {
+flex-direction: column;
+text-align: center;
+}
+
+.fla-edit-form .fla-form-row {
+flex-direction: column;
+gap: 0;
+}
+
+.fla-edit-form .fla-form-group {
+margin-bottom: 15px;
+}
+}
+
+@media screen and (max-width: 480px) {
+.fla-admin-wrap h1 {
+font-size: 20px;
+}
+
+.fla-table {
+min-width: 600px;
+}
+
+.fla-site-info {
+min-width: 120px;
+}
+
+.fla-modal {
+max-width: 100%;
+margin: 10px;
+}
+
+.fla-modal-body {
+padding: 15px;
+}
+
+/* 超小屏幕按钮样式 */
+.fla-actions {
+gap: 3px;
+}
+
+.fla-actions button,
+.fla-actions input[type="submit"] {
+padding: 3px 6px;
+font-size: 10px;
+}
+}
